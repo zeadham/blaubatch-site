@@ -35,6 +35,11 @@ Either tool may do the other's work when Adham asks; the table is the default.
 - Claude Code writes: source code, documents, scripts, git history.
 - Generated images go in the relevant project folder (e.g. `Brand Assets/Generated photos/`, a campaign's `Creatives/`), never loose in the root.
 
+**Cloud agents (Antigravity Remote Agents, Claude Code cloud sessions):**
+- They work on a copy of the GitHub repo, not on Adham's laptop. **Always work on a new branch** (`feature/`, `fix/`, `docs/`…) — never commit or push to `main`, which may deploy the live site.
+- They can't see `docs/PLAN.md` (it's gitignored). Put the task in the prompt itself.
+- When done, report the branch name. Claude Code reviews it locally and merges into `main` only when Adham asks.
+
 ## 3. Universal rules
 
 1. Never commit or push unless Adham asks. Never force-push.
